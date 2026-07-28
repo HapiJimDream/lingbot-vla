@@ -29,8 +29,10 @@ class WebsocketClientPolicy:
         while True:
             try:
                 headers = {"Authorization": f"Api-Key {self._api_key}"} if self._api_key else None
+                # ping_interval=None: 服务端推理是同步阻塞的(首次 torch.compile 可达数分钟),
+                # 期间无法回应 ping, 必须禁用 keepalive 避免客户端 20s 超时断连
                 conn = websockets.sync.client.connect(
-                    self._uri, compression=None, max_size=None, additional_headers=headers
+                    self._uri, compression=None, max_size=None, additional_headers=headers, ping_interval=None
                 )
                 metadata = unpackb(conn.recv())
                 return conn, metadata

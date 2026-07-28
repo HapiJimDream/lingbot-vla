@@ -1,6 +1,6 @@
 model:
-  model_path: robbyant/lingbot-vla-4b
-  tokenizer_path: Qwen/Qwen2.5-VL-3B-Instruct
+  model_path: /root/autodl-tmp/model/lingbot-vla-4b
+  tokenizer_path: /root/autodl-tmp/model/Qwen2.5-VL-3B-Instruct
 
 data:
   datasets_type: vla
@@ -13,12 +13,12 @@ data:
     - camera_top
     - camera_wrist_left
     - camera_wrist_right
-  num_workers: 8
+  num_workers: 16
   norm_type: meanstd       # real-robot data
   norm_stats_file: assets/norm_stats/xlerobot_v1.json   # generate with scripts/compute_norm.py first
 
 train:
-  output_dir: output/xlerobot_v1/
+  output_dir: /root/autodl-tmp/outputs/lingbot/xlerobot_v1
   data_parallel_mode: fsdp2
   enable_full_shard: false
   module_fsdp_enable: true
@@ -32,11 +32,11 @@ train:
   max_state_dim: 75
   lr: 5.0e-5
   lr_decay_style: constant
-  micro_batch_size: 4     # lower this (and raise gradient_accumulation_steps) if VRAM is limited
+  micro_batch_size: 4    # lower this (and raise gradient_accumulation_steps) if VRAM is limited
   gradient_accumulation_steps: 16 # global_batch_size = micro_batch_size * gradient_accumulation_steps * num_gpus
-  max_steps: 20000         # dataset has 44813 frames: ~175 steps/epoch at global batch 256
+  max_steps: 12000         # dataset has 44813 frames: ~175 steps/epoch at global batch 256
   ckpt_manager: dcp
-  save_steps: 5000
-  save_epochs: 0
+  save_steps: 0
+  save_epochs: 2
   enable_fp32: true   # Control the precision of the action expert
   enable_resume: true

@@ -12,6 +12,7 @@ build/
 develop-eggs/
 dist/
 downloads/
+open_loop_results/
 eggs/
 .eggs/
 lib/
